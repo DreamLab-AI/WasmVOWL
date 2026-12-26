@@ -2,7 +2,7 @@
 
 **WebVOWL rewritten in Rust with a modern React frontend.**
 
-Explore an OWL ontology in the browser. The React application uses [vowl-wasm](https://github.com/DreamLab-AI/vowl-wasm) to turn classes and relationships into a graph and calculate their positions locally.
+Explore an ontology in the browser. The React viewer turns OWL2VOWL JSON into a graph of classes and relationships, then uses [vowl-wasm](https://github.com/DreamLab-AI/vowl-wasm) to calculate positions locally.
 
 ## Key Features
 

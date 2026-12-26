@@ -2,15 +2,13 @@
 
 **WebVOWL rewritten in Rust with a modern React frontend.**
 
-WasmVOWL is a modern web application for visualizing ontologies, based on the original [WebVOWL](http://vowl.visualdataweb.org/) project. This project is a complete rewrite, featuring a Rust-powered backend compiled to WebAssembly (Wasm) for high-performance graph layout and rendering, and a modern, responsive frontend built with React.
+Explore an ontology in the browser. The React viewer turns OWL2VOWL JSON into a graph of classes and relationships, then uses [vowl-wasm](https://github.com/DreamLab-AI/vowl-wasm) to calculate positions locally.
 
 ## Key Features
 
-- **High-Performance Visualization**: Leveraging Rust and WebAssembly for efficient, client-side rendering of large and complex ontologies.
-- **Modern, Responsive UI**: A completely redesigned user interface built with React, providing a seamless and intuitive user experience across all devices.
-- **Interactive Graph Visualization**: Smooth, interactive controls for panning, zooming, and exploring ontology graphs.
-- **Extensible and Modular**: A clean, modern architecture that is easy to extend and customize.
-- **Based on a Proven Concept**: Built on the solid foundation of the original WebVOWL, a widely used and respected tool in the semantic web community.
+- Pan across the graph and zoom in on a cluster of related classes.
+- Compare the React viewer with the preserved WebVOWL application in `legacy/`.
+- Use the standalone viewer to explore the notation or embed the Rust engine in your own interface.
 
 ## Project Structure
 

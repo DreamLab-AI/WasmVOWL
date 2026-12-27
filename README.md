@@ -10,6 +10,16 @@ Explore an ontology in the browser. The React viewer turns OWL2VOWL JSON into a 
 - Compare the React viewer with the preserved WebVOWL application in `legacy/`.
 - Use the standalone viewer to explore the notation or embed the Rust engine in your own interface.
 
+## Locate a display problem
+
+| Symptom | First comparison |
+|---|---|
+| A class is missing | Look for its identifier in the OWL2VOWL JSON before inspecting the renderer. |
+| Two classes overlap | Compare the positions returned by [vowl-wasm](https://github.com/DreamLab-AI/vowl-wasm) for the same input and parameters. |
+| The graph disappears under a panel | Compare the available canvas area with the camera fit after the layout settles. |
+
+For a useful bug report, keep the smallest input that reproduces the issue, the viewer revision and the viewport dimensions. The same file in the legacy viewer gives a second point of comparison.
+
 ## Project Structure
 
 - **/legacy**: The original WebVOWL codebase, preserved for reference and comparison.

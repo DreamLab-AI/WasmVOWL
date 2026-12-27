@@ -1,24 +1,22 @@
+<div align="center">
+
 # WasmVOWL
 
-**WebVOWL rewritten in Rust with a modern React frontend.**
+### Standalone React ontology viewer powered by Rust/WebAssembly
 
-Explore an ontology in the browser. The React viewer turns OWL2VOWL JSON into a graph of classes and relationships, then uses [vowl-wasm](https://github.com/DreamLab-AI/vowl-wasm) to calculate positions locally.
+**React + TypeScript** · **MIT** · **Powered by [`@dreamlab-ai/vowl-wasm`](https://github.com/DreamLab-AI/vowl-wasm) `0.4.0` &amp; `ontomark-graph` `0.4.0`**
+
+[Features](#key-features) · [Structure](#project-structure) · [Getting started](#getting-started) · [VisionFlow](#where-wasmvowl-sits-in-visionflow) · [Status](#verification-and-closeout--2026-09-07)
+
+</div>
+
+WasmVOWL pairs a modern React frontend (`modern/`) with the clean-room Rust/WASM force-layout engine [`vowl-wasm`](https://github.com/DreamLab-AI/vowl-wasm) (`0.4.0`) and [`@dreamlab-ai/ontomark-graph`](https://github.com/DreamLab-AI/ontomark/tree/main/packages/graph) (`0.4.0`), alongside the preserved original WebVOWL application (`legacy/`) for reference and comparison.
 
 ## Key Features
 
-- Pan across the graph and zoom in on a cluster of related classes.
-- Compare the React viewer with the preserved WebVOWL application in `legacy/`.
-- Use the standalone viewer to explore the notation or embed the Rust engine in your own interface.
-
-## Locate a display problem
-
-| Symptom | First comparison |
-|---|---|
-| A class is missing | Look for its identifier in the OWL2VOWL JSON before inspecting the renderer. |
-| Two classes overlap | Compare the positions returned by [vowl-wasm](https://github.com/DreamLab-AI/vowl-wasm) for the same input and parameters. |
-| The graph disappears under a panel | Compare the available canvas area with the camera fit after the layout settles. |
-
-For a useful bug report, keep the smallest input that reproduces the issue, the viewer revision and the viewport dimensions. The same file in the legacy viewer gives a second point of comparison.
+- **Local Rust/WASM force layout:** Runs `NggExplorer` in time-boxed animation-frame slices with node collision avoidance and component gravity — zero backend required.
+- **Smart camera & label decluttering:** Automatically frames the settled graph inside the visible canvas area, supports step zoom/fit/reset, and hides overlapping low-priority labels while keeping selected/hovered nodes crisp.
+- **Side-by-side lineage:** Compare the modern React + WASM viewer directly against the preserved WebVOWL reference in `legacy/`.
 
 ## Project Structure
 
@@ -77,6 +75,16 @@ The application will be available at `http://localhost:5173`. (A shell that expo
 The layout is `createLayout(vowlEngine(mod), { params })` from `@dreamlab-ai/ontomark-graph/layout`, driving vowl-wasm's `NggExplorer` in time-boxed animation-frame slices. Each opened file is loaded once, cold; every node is a layout node and every edge an undirected spring (`modern/src/lib/layoutGraph.ts`). The parameters live in the UI store (`settings.layout`): `charge` 2000 and `linkDistance` 60 (the engine defaults) plus `RECOMMENDED_LAYOUT_PARAMS` (`collideStrength` 0.7, `collideIterations` 3, `componentGravity` 0.1) with `collideRadius` 23 instead of the recommended 21. WasmVOWL draws node discs at radius 20 plus a 2-unit border, larger than the other consumers' nodes (12 px or less), and 23 keeps the borders of uniform-size discs clear. `useUIStore.getState().updateLayout({ collideRadius: 21 })` tunes them live, and `resetSettings()` restores the defaults.
 
 The camera frames the whole graph when a file loads, follows the layout while it runs, and frames it again when it settles, inside the part of the canvas the menu bar and sidebar leave visible. Touching the camera (drag or wheel) or a menu zoom stops it following. Menu buttons: zoom out and in (a 1.25x step each), **Fit** (frame the graph from the current angle) and reset (frame it from the default angle). Labels are decluttered: edge labels, then datatype, literal, owl:Thing and set-operator labels, are hidden when they would be smaller than 8 px or 7 px on screen, and any label that would overlap a more important one is hidden. Class labels have no size limit, and the higher-degree one wins a collision. The selected or hovered node, and the selected node's edges, always keep their labels.
+
+## Where WasmVOWL sits in VisionFlow
+
+| Sibling | Relationship |
+|---|---|
+| [vowl-wasm](https://github.com/DreamLab-AI/vowl-wasm) (`0.4.0`) | Standalone MIT Rust/WASM force-layout engine consumed as `@dreamlab-ai/vowl-wasm` |
+| [Ontomark](https://github.com/DreamLab-AI/ontomark) (`0.17.2`) | Supplies `@dreamlab-ai/ontomark-graph` (`0.4.0`) layout driver and compiles OWL/NGG1 corpora |
+| [knowledgeGraph](https://github.com/DreamLab-AI/knowledgeGraph) | Public Narrative Goldmine corpus whose live explorer ([narrativegoldmine.com/graph/](https://narrativegoldmine.com/graph/)) builds from the estate's explorer branch |
+| [ontomark-obsidian](https://github.com/DreamLab-AI/ontomark-obsidian) (`0.9.0`) & [Vellum](https://github.com/DreamLab-AI/vellum-markdown-editor) (`0.6.0`) | Desktop editor graph panels sharing the same `vowl-wasm` + `ontomark-graph` stack |
+| [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Ecosystem canon and compatibility records |
 
 ## Contributing
 
